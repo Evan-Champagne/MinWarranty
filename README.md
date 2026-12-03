@@ -1,93 +1,146 @@
 # MinWarranty
 
+MinWarranty is a web application that helps users organize and track their product warranties in one place. 
+Users can register, log in, and manage their warranty information through a personal dashboard.
+
 ## Team Members
 
-  Evan Champagne    40326134
-  Yu Par Aung       40276673
+- Evan Champagne — 40326134
+- Yu Par Aung — 40276673
 
-## Tech Stack:
+## Tech Stack
 
-### Front end:
+**Frontend**
+- HTML5
+- CSS
+- JavaScript
 
-  HTML5, CSS, JavaScript
-  
-### Back end
+**Backend**
+- Node.js
+- Express.js
 
-  Node.js with Express
+**Data Storage**
+- JSON files
 
-### Persistence:
+## Features
 
-  JSON Files
+### Public Pages
+- Public landing page accessible without an account
+- Free warranty duration calculator
+- Registration and login pages
 
-## Feature List:
+### Accounts and Security
+- User registration and login with hashed passwords using bcrypt
+- Session-based authentication
+- Protected dashboard access
+- Per-user data isolation
+- Server-side input validation
+- CSRF protection
+- Login rate limiting
 
-**Public**
+### Warranty Dashboard
+- Create, view, update, and delete warranties
+- Track product warranty information
+- Search and filter warranty records
+- Manage warranty expiration dates
+- Upload and manage receipt images
 
-  - public landing page, usable without account
-  - warranty tracking dashboard
+## Setup Instructions
 
-**Accounts & Security**
+### Prerequisites
 
-  - Registration and login with hashed passwords
-  - Session-based authentication with protected routes
-  - Per-user data isolation: users can only access their own records
-  - Server-side validation on every for submission
-  - CSRF protection, rate-limited login, security headers
+- Node.js 20 or later
+- npm
+- Git
 
-**Dashboard**
+### 1. Clone the repository
 
- - Create, read, update, and delete warranty information
- - Warranty tracking, upcoming warranty end date alerts, email notifiations
- - Live search, live filtering, drag and drop pictures of receipts
+```bash
+git clone https://github.com/yofionayang/MinWarranty.git
+cd MinWarranty
+```
 
-## Setup
+### 2. Install dependencies
 
-**prerequisites:** Python 3.11+ and Git
+```bash
+npm install
+```
 
-1. Clone the repository
-   
-   git clone https://github.com/yofionayang/MinWarranty.git
-   
-   cd MinWarranty
+### 3. Configure environment variables
 
-3. Create and activate a virtual environment
+Create a `.env` file in the project root and add:
 
-  python -m venv venv
-  
-  source venv/bin/activate     #windows: venv/Scripts/activate
+```env
+SESSION_SECRET=replace_with_a_secure_random_secret
+```
 
-3. Install dependencies
+You can generate a secure secret using:
 
-   pip install -r requirements.txt
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
 
-4. Configure environment variables
-   
-   cp .env.example .env       #windows: copy .env.example .env
-   
-   Then set SECRET_KEY in .env. Generate one with:
+Copy the generated value into `SESSION_SECRET`.
 
-   python -c "import secrets; print(secrets.token.hex(32))"
+Do not commit the `.env` file to GitHub.
 
-## Run
+## Run the Application
 
-**Development** (debug one, auto-reload)
+### Normal mode
 
-  flask --app run --debug
+```bash
+npm start
+```
 
-**Production** (debug off):
+### Development mode (automatic restart)
 
-  gunicorn "app:create_app()"
+```bash
+npm run dev
+```
 
-The app runs at http://127.0.0.1:5000 (Flask) or :8000 (Gunicorn).
+Open the application at:
 
-## Tests
+http://localhost:3000
 
-  pytests
-  
+## How to Use
 
+1. Open the MinWarranty website.
+2. Register a new account.
+3. Log in using your email and password.
+4. Access your personal warranty dashboard.
+5. Add a warranty and enter its details.
+6. View, edit, search, or delete warranty records.
+7. Log out when finished.
 
+## Testing
 
+The application was also tested manually for registration, login, logout, dashboard access, and warranty management features.
 
+## Project Structure
 
+```text
+MinWarranty/
+├── public/             # HTML, CSS, and frontend JavaScript
+├── src/
+│   ├── routes/         # Backend API routes
+│   ├── validators/     # Input validation
+│   ├── middleware/     # Authentication and security middleware
+│   ├── services/       # Data storage and application services
+│   ├── app.js          # Express application setup
+│   └── server.js       # Server entry point
+├── package.json        # Dependencies and npm scripts
+├── package-lock.json   # Locked dependency versions
+└── README.md           # Project documentation
+```
 
-   
+## Notes
+
+- User and warranty information is stored using JSON files.
+- Authentication uses server-side sessions.
+- Passwords are stored as hashes rather than plain text.
+- Protected routes require authentication.
+- Users should only be able to access their own warranty records.
+
+## GitHub Repository
+
+https://github.com/yofionayang/MinWarranty
