@@ -82,8 +82,6 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 Copy the generated value into `SESSION_SECRET`.
 
-Do not commit the `.env` file to GitHub.
-
 ## Run the Application
 
 ### Normal mode
