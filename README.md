@@ -5,8 +5,8 @@ Users can register, log in, and manage their warranty information through a pers
 
 ## Team Members
 
-- Evan Champagne — 40326134
-- Yu Par Aung — 40276673
+- Evan Champagne 
+- Yu Par Aung 
 
 ## Tech Stack
 
